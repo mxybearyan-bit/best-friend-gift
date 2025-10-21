@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Amazing Best Friend ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Neue', cursive, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            color: #5a3d5c;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+        
+        header {
+            background: linear-gradient(45deg, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+        
+        .bounce {
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .gift-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .gift-box {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.5s;
+        }
+        
+        .gift-box:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .box {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 100%);
+            border-radius: 15px;
+            position: relative;
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .lid {
+            width: 110%;
+            height: 40px;
+            background: linear-gradient(45deg, #ff6b6b 0%, #ff8e8e 100%);
+            border-radius: 10px;
+            position: absolute;
+            top: -20px;
+            left: -5%;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gift-box.open .lid {
+            transform: rotate(-15deg) translateY(-60px);
+        }
+        
+        .ribbon {
+            width: 40px;
+            height: 100%;
+            background: #ff4081;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+        
+        .ribbon:before {
+            content: '';
+            width: 60px;
+            height: 60px;
+            background: #ff4081;
+            border-radius: 50%;
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .bow {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 40px;
+            background: #ff4081;
+            border-radius: 50%;
+            z-index: 5;
+        }
+        
+        .bow:before, .bow:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: #ff4081;
+            border-radius: 50%;
+            top: -10px;
+        }
+        
+        .bow:before {
+            left: -25px;
+        }
+        
+        .bow:after {
+            right: -25px;
+        }
+        
+        .gift-message {
+            background: #fff5f7;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 2px dashed #ff9a9e;
+            position: relative;
+        }
+        
+        .gift-box.open + .gift-message {
+            display: block;
+            animation: fadeInUp 1s;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .gift-message h3 {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .gift-message p {
+            color: #5a3d5c;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .notes-section {
+            margin-top: 40px;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #ff758c;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 4px;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            border-radius: 2px;
+        }
+        
+        .notes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .note {
+            background: #fff;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            border-top: 8px solid #ff9a9e;
+            overflow: hidden;
+        }
+        
+        .note:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        }
+        
+        .note:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .note h3 {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .note h3 i {
+            margin-right: 10px;
+            color: #ff9a9e;
+        }
+        
+        .note p {
+            color: #5a3d5c;
+            line-height: 1.7;
+        }
+        
+        .memory-section {
+            margin-top: 50px;
+            text-align: center;
+        }
+        
+        .memory-box {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .memory-box:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+        }
+        
+        .memory-box p {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .photo-frame {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto;
+            border: 15px solid white;
+            border-radius: 15px;
+            background: #f8f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff9a9e;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .photo-frame:before {
+            content: '📷 Our Photo Here';
+            font-size: 1.2rem;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0); }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            color: #ff9a9e;
+            border-top: 1px solid rgba(255, 154, 158, 0.3);
+            font-size: 1.1rem;
+        }
+        
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff9a9e;
+            transform: rotate(45deg);
+            opacity: 0.7;
+            animation: fall 5s linear infinite;
+        }
+        
+        .heart:before, .heart:after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: #ff9a9e;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -10px;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: rotate(45deg) translateY(-100px) rotate(0);
+                opacity: 0.7;
+            }
+            100% {
+                transform: rotate(45deg) translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1.1rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.6);
+        }
+        
+        .claim-message {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 2px solid #ff9a9e;
+            position: relative;
+            animation: fadeInUp 1s;
+        }
+        
+        .claim-message h3 {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .claim-message p {
+            color: #5a3d5c;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .special-note {
+            background: #fff5f7;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #ff6b6b;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .notes-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .gift-box {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <div class="container">
+        <header>
+            <h1>For My <span class="bounce">Amazing</span> Best Friend <i class="fas fa-heart"></i></h1>
+            <p class="subtitle">You make my world brighter just by being in it! This is a small token of how much you mean to me.</p>
+        </header>
+        
+        <div class="content">
+            <section class="gift-section">
+                <h2>Your Special Surprise! <i class="fas fa-gift"></i></h2>
+                <div class="gift-box" id="giftBox">
+                    <div class="box">
+                        <div class="lid"></div>
+                        <div class="ribbon"></div>
+                        <div class="bow"></div>
+                    </div>
+                </div>
+                <div class="gift-message">
+                    <h3><i class="fas fa-heart"></i> A Promise of Forever Friendship <i class="fas fa-heart"></i></h3>
+                    <p>This isn't just a gift, it's a promise. A promise to always be there for you, to laugh with you, to support you, and to cherish our friendship forever.</p>
+                    <p>No matter where life takes us, you'll always have a special place in my heart. You're the sister I never had!</p>
+                    
+                    <button class="btn" id="claimBtn">Claim Your Gift <i class="fas fa-smile-wink"></i></button>
+                </div>
+                
+                <div class="claim-message" id="claimMessage">
+                    <h3><i class="fas fa-star"></i> Congratulations! <i class="fas fa-star"></i></h3>
+                    <p>You've just claimed the most precious gift of all - our beautiful friendship!</p>
+                    
+                    <div class="special-note">
+                        <h4><i class="fas fa-heart"></i> Your Special Gift:</h4>
+                        <p>I've booked us a weekend getaway to that adorable mountain cabin you've been dreaming about! 🏔️</p>
+                        <p>We're leaving next month for 3 days of hiking, stargazing, and making incredible memories together!</p>
+                        <p>Pack your favorite snacks and get ready for an adventure! 🎒</p>
+                    </div>
+                    
+                    <p>But more importantly, you've claimed my eternal friendship, loyalty, and all the love I have to give!</p>
+                    <p><strong>You deserve the world, and I'll always be here to remind you of that.</strong></p>
+                    
+                    <div style="margin-top: 20px; font-size: 1.5rem;">
+                        <i class="fas fa-heart" style="color: #ff6b6b;"></i>
+                        <i class="fas fa-heart" style="color: #ff8e8e;"></i>
+                        <i class="fas fa-heart" style="color: #ff9a9e;"></i>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="notes-section">
+                <h2>Sweet Notes Just For You <i class="fas fa-sticky-note"></i></h2>
+                <div class="notes-container">
+                    <div class="note floating">
+                        <h3><i class="fas fa-star"></i> Why You're Amazing</h3>
+                        <p>You have this incredible ability to make everyone around you feel special and valued. Your kindness knows no bounds, and your laughter is literally the best sound in the world!</p>
+                    </div>
+                    <div class="note floating" style="animation-delay: 0.5s;">
+                        <h3><i class="fas fa-memory"></i> My Favorite Memory</h3>
+                        <p>Remember that time we got caught in the rain and decided to dance instead of run? That was the moment I knew our friendship was something truly special and rare. I'll cherish that memory forever!</p>
+                    </div>
+                    <div class="note floating" style="animation-delay: 1s;">
+                        <h3><i class="fas fa-heart"></i> What I Love About Us</h3>
+                        <p>We can be completely ourselves with each other - no pretenses, no judgments. We can talk for hours or sit in comfortable silence. That's real friendship, and I'm so grateful for it.</p>
+                    </div>
+                    <div class="note floating" style="animation-delay: 1.5s;">
+                        <h3><i class="fas fa-hands-helping"></i> Thank You For...</h3>
+                        <p>Always believing in me even when I didn't believe in myself. For picking me up when I was down and celebrating with me during the highs. You're my rock and my biggest cheerleader!</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="memory-section">
+                <h2>Our Beautiful Journey <i class="fas fa-history"></i></h2>
+                <div class="memory-box">
+                    <p>From the day we met to all the adventures that followed, every moment with you has been a treasure. Here's to making many more beautiful memories together!</p>
+                    <div class="photo-frame"></div>
+                    <p style="margin-top: 20px;">You + Me = Forever Friends <i class="fas fa-heart"></i></p>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>Made with <i class="fas fa-heart" style="color: #ff6b6b;"></i> for the world's best friend</p>
+            <p>You deserve all the happiness in the world!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Gift box interaction
+        document.getElementById('giftBox').addEventListener('click', function() {
+            this.classList.toggle('open');
+            
+            // Add confetti effect when gift is opened
+            if (this.classList.contains('open')) {
+                createHearts(15);
+            }
+        });
+
+        // Claim gift button
+        document.getElementById('claimBtn').addEventListener('click', function() {
+            document.getElementById('claimMessage').style.display = 'block';
+            createHearts(30);
+            
+            // Scroll to the claim message
+            document.getElementById('claimMessage').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Create floating hearts
+        function createHearts(count) {
+            const container = document.getElementById('heartsContainer');
+            
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // Random position
+                heart.style.left = Math.random() * 100 + 'vw';
+                
+                // Random size
+                const size = Math.random() * 20 + 10;
+                heart.style.width = size + 'px';
+                heart.style.height = size + 'px';
+                
+                // Random animation duration
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                
+                // Random color
+                const colors = ['#ff9a9e', '#ff6b6b', '#ff8e8e', '#fad0c4'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                heart.style.background = color;
+                heart.style.setProperty('--heart-color', color);
+                
+                container.appendChild(heart);
+                
+                // Remove heart after animation completes
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }
+        }
+        
+        // Create initial floating hearts
+        setInterval(() => {
+            createHearts(3);
+        }, 1000);
+        
+        // Add click effect for extra hearts
+        document.addEventListener('click', function(e) {
+            if (e.target.id !== 'claimBtn') {
+                createHearts(5);
+            }
+        });
+    </script>
+</body>
+</html>
